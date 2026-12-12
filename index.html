@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ember St. — Cookery &amp; Baking Craft</title>
+  <meta name="description" content="Recipes, kitchen science, baking calculators and food safety basics.">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ember-theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#recipes">Skip to recipes</a>
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#opening" class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Ember St.</span></a>
+      <nav class="nav-links" aria-label="Primary"><a href="#opening" class="nav-link active">Home</a><a href="#recipes" class="nav-link">Recipes</a><a href="#cookery" class="nav-link">Cookery</a><a href="#baking" class="nav-link">Baking</a><a href="#reference" class="nav-link">Kitchen guide</a><a href="#help" class="nav-link">Fixes &amp; safety</a></nav>
+      <div class="nav-tools">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark theme" title="Change theme">◐</button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile"><a href="#opening" class="mobile-link">Home</a><a href="#recipes" class="mobile-link">Recipes</a><a href="#cookery" class="mobile-link">Cookery</a><a href="#baking" class="mobile-link">Baking</a><a href="#reference" class="mobile-link">Kitchen guide</a><a href="#help" class="mobile-link">Fixes &amp; safety</a></nav>
+  </header>
+
+  <section id="opening" class="cover" aria-labelledby="cover-title">
+    <div class="cover-copy">
+      <h1 id="cover-title">Heat, flour<br>&amp; patience.</h1>
+      <p>Recipes and the reasons they work, from the first sizzle to the final crumb.</p>
+      <div class="cover-actions">
+        <a href="#recipes" class="btn btn-primary">Browse recipes</a>
+        <button type="button" class="btn btn-ghost" id="watch"><span aria-hidden="true">▶</span> Watch the process</button>
+      </div>
+      <dl class="stats">
+        <div><dt>Recipes</dt><dd data-count="6">6</dd></div>
+        <div><dt>Kitchen tools</dt><dd data-count="4">4</dd></div>
+        <div><dt>Fixes for common problems</dt><dd data-count="8">8</dd></div>
+      </dl>
+    </div>
+    <div class="cover-stage" id="stage">
+      <div class="plate" data-art="pomodoro"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Spaghetti_al_Pomodoro.JPG?width=960" alt="Spaghetti al pomodoro"></div>
+      <span class="steam s1" aria-hidden="true"></span><span class="steam s2" aria-hidden="true"></span><span class="steam s3" aria-hidden="true"></span>
+      <button type="button" class="feature-link" data-recipe="pomodoro"><span><small>Featured recipe</small>Skillet Pomodoro</span><b aria-hidden="true">↗</b></button>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div><span>Salt the water</span><span>Rest the dough</span><span>Preheat fully</span><span>Weigh your flour</span><span>Taste as you go</span><span>Sharpen the knife</span><span>Salt the water</span><span>Rest the dough</span><span>Preheat fully</span><span>Weigh your flour</span><span>Taste as you go</span><span>Sharpen the knife</span></div></div>
+  <dialog id="filmDialog" aria-label="Cooking reel"><div id="film" class="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas><div class="hero-prog" id="heroProg"></div>
+    <div class="film-tools"><strong id="stageBadge">Mise en place</strong><div><button id="pp">Pause</button> <button id="rp">Replay</button> <button id="closeFilm">Close</button></div></div>
+  </div></dialog>
+  <main>
+    <section id="recipes" class="section">
+      <div class="container">
+        <div class="section-head reveal"><h2>The recipe collection</h2><p class="section-lead">Every recipe scales from half to triple, switches between metric and US, and lets you tick things off as you cook.</p></div>
+        <div class="toolbar reveal">
+          <div class="filters" role="group" aria-label="Filter recipes by category"><button type="button" data-filter="All recipes" aria-pressed="true">All recipes</button><button type="button" data-filter="Stovetop" aria-pressed="false">Stovetop</button><button type="button" data-filter="Baking" aria-pressed="false">Baking</button><button type="button" data-filter="Pastry" aria-pressed="false">Pastry</button></div>
+          <label class="search"><span class="sr-only">Search recipes</span><input type="search" id="recipeSearch" placeholder="Search by dish or ingredient"></label>
+        </div>
+        <p class="result-count" role="status" id="resultCount">6 recipes</p>
+        <div class="card-grid three-col">
+<article class="recipe-card reveal" data-category="Stovetop">
+  <div class="card-image" data-art="pomodoro"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Spaghetti_al_Pomodoro.JPG?width=960" alt="Spaghetti al pomodoro"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Stovetop</li><li>20 min</li><li>2 servings</li><li>Easy</li></ul>
+    <h3>Skillet Pomodoro &amp; Aged Parmigiano</h3>
+    <p>The dish from our opening reel: blistered vine tomatoes, red onion, golden garlic, basil and 24-month Parmigiano-Reggiano.</p>
+    <button type="button" class="recipe-btn" data-recipe="pomodoro">View recipe</button>
+  </div>
+</article>
+<article class="recipe-card reveal" data-category="Baking">
+  <div class="card-image" data-art="focaccia"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rosemary_Focaccia.jpg?width=960" alt="Rosemary focaccia"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Baking</li><li>3½ hrs</li><li>1 pan</li><li>Medium</li></ul>
+    <h3>78% Hydration Rosemary Focaccia</h3>
+    <p>Crisp olive-oil crust and an open, custardy crumb, finished with flaky salt and rosemary.</p>
+    <button type="button" class="recipe-btn" data-recipe="focaccia">View recipe</button>
+  </div>
+</article>
+<article class="recipe-card reveal" data-category="Pastry">
+  <div class="card-image" data-art="ryeCookies"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate_chip_cookies_on_cutting_board.jpg?width=960" alt="Chocolate cookies"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Pastry</li><li>45 min</li><li>18 cookies</li><li>Easy</li></ul>
+    <h3>Brown Butter &amp; Dark Rye Sablés</h3>
+    <p>Nutty brown butter, earthy rye, 70% chocolate chunks and smoked sea salt.</p>
+    <button type="button" class="recipe-btn" data-recipe="ryeCookies">View recipe</button>
+  </div>
+</article>
+<article class="recipe-card reveal" data-category="Stovetop">
+  <div class="card-image" data-art="shakshuka"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Shakshuka_by_Calliopejen1.jpg?width=960" alt="Shakshuka"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Stovetop</li><li>35 min</li><li>2 servings</li><li>Easy</li></ul>
+    <h3>Smoky Skillet Shakshuka</h3>
+    <p>Eggs poached in a cumin-and-paprika tomato and pepper sauce, with feta and parsley.</p>
+    <button type="button" class="recipe-btn" data-recipe="shakshuka">View recipe</button>
+  </div>
+</article>
+<article class="recipe-card reveal" data-category="Baking">
+  <div class="card-image" data-art="milkBread"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_Milk_Bread.jpg?width=960" alt="Japanese milk bread"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Baking</li><li>4 hrs</li><li>1 loaf</li><li>Medium</li></ul>
+    <h3>Soft Tangzhong Milk Bread</h3>
+    <p>A cooked flour paste keeps this slightly sweet loaf soft and pillowy for days.</p>
+    <button type="button" class="recipe-btn" data-recipe="milkBread">View recipe</button>
+  </div>
+</article>
+<article class="recipe-card reveal" data-category="Pastry">
+  <div class="card-image" data-art="choux"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Choux_%C3%A0_la_cr%C3%A8me_%2819387655069%29.jpg?width=960" alt="Choux à la crème"></div>
+  <div class="card-body">
+    <ul class="chips"><li>Pastry</li><li>75 min</li><li>18 puffs</li><li>Harder</li></ul>
+    <h3>Vanilla Cream Choux Puffs</h3>
+    <p>Crisp, hollow shells raised by steam and filled with softly whipped vanilla cream.</p>
+    <button type="button" class="recipe-btn" data-recipe="choux">View recipe</button>
+  </div>
+</article>
+        </div>
+        <div class="empty" id="emptyState" hidden><p>No recipes match that search. Try “egg”, “tomato” or “rye”.</p><button type="button" class="btn btn-outline" id="clearSearch">Show all recipes</button></div>
+      </div>
+    </section>
+    <!-- Section 1: Cookery Foundations -->
+    <section id="cookery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Cookery Foundations</h2>
+          <p class="section-lead">Mastering heat transfer, aromatic sweating, and starch-bound emulsions transforms simple pantry staples into restaurant-caliber plates.</p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="editorial-card reveal">
+            <div class="card-tag">Thermal Control</div>
+            <h3>Cast-Iron &amp; The Maillard Window</h3>
+            <p>Heavy cast iron retains high thermal mass, preventing temperature drops when cold produce hits the pan. Sweating onions and garlic over medium-low heat (115°C–130°C) draws out moisture and natural sugars without scorching bitter sulfur compounds.</p>
+            <ul class="spec-list">
+              <li><strong>Aromatic Sweat:</strong> 120°C · Translucent, zero browning</li>
+              <li><strong>Maillard Sear:</strong> 150°C–175°C · Deep savory crust</li>
+              <li><strong>Oil Smoke Point:</strong> Extra-virgin olive oil ~190°C</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="card-tag">Emulsification</div>
+            <h3>Starch-Bound Pasta Sauces</h3>
+            <p>Cooking pasta in less water concentrates soluble amylose starch. Finishing the pasta directly in the skillet with a ladle of starchy cooking water and cold fat binds oil and tomato acidity into a glossy, clingy emulsion.</p>
+            <ul class="spec-list">
+              <li><strong>Salted Boil:</strong> 10g kosher salt per 1L water</li>
+              <li><strong>Pull Point:</strong> 2 minutes shy of package al dente</li>
+              <li><strong>Mantecatura:</strong> Off-heat toss with cheese &amp; water</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="card-tag">Knife Geometry</div>
+            <h3>Uniform Cuts &amp; Even Cooking</h3>
+            <p>Consistent knife geometry ensures every piece reaches tenderness at the exact same second. Always curl fingertips inward into a claw grip and rock the belly of a sharp chef's knife rather than chopping straight down.</p>
+            <ul class="spec-list">
+              <li><strong>Brunoise:</strong> 3mm cubes · Quick aromatics &amp; garnishes</li>
+              <li><strong>Julienne:</strong> 3mm × 3mm × 5cm matchsticks</li>
+              <li><strong>Chiffonade:</strong> Rolled basil ribbons Sliced once, so they don’t bruise</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Baking & Pastry Science -->
+    <section id="baking" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Baking &amp; Pastry Science</h2>
+          <p class="section-lead">Unlike stovetop cooking, baking relies on exact hydration ratios, protein development, and controlled gas expansion inside the oven.</p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="editorial-card reveal">
+            <div class="card-tag">Flour Protein</div>
+            <h3>The Gluten Spectrum</h3>
+            <p>When water hydrates gliadin and glutenin proteins in wheat flour, they link into elastic gluten networks that trap fermentation gases.</p>
+            <ul class="spec-list">
+              <li><strong>Cake / Pastry (7–8.5%):</strong> Tender, crumbly crumb</li>
+              <li><strong>All-Purpose (10–11.5%):</strong> Cookies, tarts, quick breads</li>
+              <li><strong>Bread / Tipo 00 (12–14%):</strong> Chewy sourdough &amp; pizza</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="card-tag">Leavening</div>
+            <h3>Biological, Chemical &amp; Steam</h3>
+            <p>Each leavening agent acts on a distinct timeline—from slow overnight fermentation to rapid thermal steam expansion in laminated doughs.</p>
+            <ul class="spec-list">
+              <li><strong>Wild Levain / Yeast:</strong> Slow CO₂ + organic flavor acids</li>
+              <li><strong>Baking Soda + Acid:</strong> Instant lift upon liquid contact</li>
+              <li><strong>Steam (Puff / Choux):</strong> Water expands 1,600× at 100°C</li>
+            </ul>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="card-tag">Thermal Stages</div>
+            <h3>Oven Spring to Caramelization</h3>
+            <p>During the first 10 minutes of baking, trapped gases expand rapidly before the crust sets. True flavor develops once surface moisture evaporates.</p>
+            <ul class="spec-list">
+              <li><strong>55°C–60°C:</strong> Yeast activity peaks, then halts</li>
+              <li><strong>74°C–82°C:</strong> Starch gelatinizes &amp; crumb sets</li>
+              <li><strong>165°C+:</strong> Crust Maillard &amp; sugar caramelization</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Baker's Percentage Calculator -->
+        <div class="calc-panel reveal" id="bakersCalc">
+          <div class="calc-header">
+            <div>
+              <h3>Baker's Percentage Calculator</h3>
+              <p>Every ingredient is expressed as a percentage relative to total flour weight (100%).</p>
+            </div>
+            <div class="preset-pills" role="group" aria-label="Dough Presets">
+              <button type="button" class="preset-btn active" data-flour="500" data-water="75" data-salt="2" data-yeast="0.6" data-fat="3">Country Loaf</button>
+              <button type="button" class="preset-btn" data-flour="600" data-water="65" data-salt="2.2" data-yeast="0.4" data-fat="0">Neapolitan Pizza</button>
+              <button type="button" class="preset-btn" data-flour="500" data-water="80" data-salt="2.2" data-yeast="1" data-fat="5">Herb Focaccia</button>
+              <button type="button" class="preset-btn" data-flour="500" data-water="52" data-salt="2" data-yeast="1.5" data-fat="35">Rich Brioche</button>
+            </div>
+          </div>
+
+          <p class="calc-note" id="calcNote" role="status"></p>
+          <div class="calc-body">
+            <div class="calc-inputs">
+              <label class="field">
+                <span>Total Flour Weight (g)</span>
+                <input type="number" id="inFlour" value="500" min="100" max="10000" step="25">
+              </label>
+              <label class="field">
+                <span>Hydration / Water (%)</span>
+                <input type="number" id="inWater" value="75" min="30" max="110" step="1">
+              </label>
+              <label class="field">
+                <span>Fine Sea Salt (%)</span>
+                <input type="number" id="inSalt" value="2" min="0" max="5" step="0.1">
+              </label>
+              <label class="field">
+                <span>Instant Dry Yeast (%)</span>
+                <input type="number" id="inYeast" value="0.6" min="0" max="5" step="0.1">
+              </label>
+              <label class="field">
+                <span>Olive Oil or Butter (%)</span>
+                <input type="number" id="inFat" value="3" min="0" max="60" step="1">
+              </label>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="result-row">
+                <span>Flour</span>
+                <strong id="outFlour">500 g</strong>
+              </div>
+              <div class="result-row">
+                <span>Water (about 26°C)</span>
+                <strong id="outWater">375 g</strong>
+              </div>
+              <div class="result-row">
+                <span>Fine Sea Salt</span>
+                <strong id="outSalt">10.0 g</strong>
+              </div>
+              <div class="result-row">
+                <span>Instant Yeast</span>
+                <strong id="outYeast">3.0 g</strong>
+              </div>
+              <div class="result-row">
+                <span>Olive oil or butter</span>
+                <strong id="outFat">15 g</strong>
+              </div>
+              <div class="result-row total">
+                <span>Total Dough Yield</span>
+                <strong id="outTotal">903 g</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Tested Recipes -->
+
+
+    <!-- Section 4: Kitchen Reference Tables -->
+    <section id="reference" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Oven Temperatures &amp; Classic Ratios</h2>
+        </div>
+
+        <div class="ref-grid">
+          <div class="table-wrap reveal">
+            <h3>Oven Temperature Conversions</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Heat Level</th>
+                  <th>Conventional (°C)</th>
+                  <th>Fan / Convection (°C)</th>
+                  <th>Fahrenheit (°F)</th>
+                  <th>Primary Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Slow / Low</td>
+                  <td>150°C</td>
+                  <td>130°C</td>
+                  <td>300°F</td>
+                  <td>Meringues, slow braises, custard</td>
+                </tr>
+                <tr>
+                  <td>Moderate</td>
+                  <td>180°C</td>
+                  <td>160°C</td>
+                  <td>350°F</td>
+                  <td>Cakes, cookies, enriched loaves</td>
+                </tr>
+                <tr>
+                  <td>Moderately Hot</td>
+                  <td>200°C</td>
+                  <td>180°C</td>
+                  <td>400°F</td>
+                  <td>Puff pastry, tarts, roasted vegetables</td>
+                </tr>
+                <tr>
+                  <td>Hot</td>
+                  <td>230°C</td>
+                  <td>210°C</td>
+                  <td>450°F</td>
+                  <td>Focaccia, crusty boules, flatbreads</td>
+                </tr>
+                <tr>
+                  <td>Maximum</td>
+                  <td>260°C+</td>
+                  <td>240°C+</td>
+                  <td>500°F+</td>
+                  <td>Neapolitan pizza, blistered charring</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap reveal">
+            <h3>Fundamental Pastry &amp; Dough Ratios (By Weight)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Preparation</th>
+                  <th>Ratio</th>
+                  <th>Breakdown</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pâte Brisée (Pie Crust)</td>
+                  <td><strong>3 : 2 : 1</strong></td>
+                  <td>3 parts flour · 2 parts cold butter · 1 part ice water</td>
+                </tr>
+                <tr>
+                  <td>Fresh Egg Pasta</td>
+                  <td><strong>10 : 6</strong></td>
+                  <td>100g Tipo 00 flour · 60g whole egg (about 1 large egg plus a splash)</td>
+                </tr>
+                <tr>
+                  <td>Pound Cake</td>
+                  <td><strong>1 : 1 : 1 : 1</strong></td>
+                  <td>Equal weights butter, sugar, eggs, and cake flour</td>
+                </tr>
+                <tr>
+                  <td>Pâte à Choux</td>
+                  <td><strong>2 : 1 : 1 : 2</strong></td>
+                  <td>2 parts water/milk · 1 butter · 1 flour · 2 eggs</td>
+                </tr>
+                <tr>
+                  <td>Classic Vinaigrette</td>
+                  <td><strong>3 : 1</strong></td>
+                  <td>3 parts extra-virgin olive oil · 1 part acid</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+<div class="tool-grid">
+  <div class="tool reveal">
+    <h3>Cups to grams</h3><p>Approximate weights for level cups.</p>
+    <label class="field"><span>Ingredient</span><select id="convItem">
+      <option value="125">Plain flour</option><option value="130">Bread flour</option><option value="102">Rye flour</option><option value="200">White sugar</option><option value="220">Brown sugar, packed</option><option value="227">Butter</option><option value="237">Water</option><option value="216">Olive oil</option><option value="340">Honey</option></select></label>
+    <div class="pair">
+      <label class="field"><span>US cups</span><input type="number" id="convCups" value="1" min="0" step="0.25"></label>
+      <label class="field"><span>Grams</span><input type="number" id="convGrams" value="125" min="0" step="5"></label>
+    </div>
+  </div>
+  <div class="tool reveal">
+    <h3>Kitchen timer</h3><p>Keeps running while you read. It beeps when done.</p>
+    <output class="clock" id="clock">10:00</output>
+    <div class="pills" role="group" aria-label="Timer presets"><button type="button" data-min="4">4 min</button><button type="button" data-min="10">10 min</button><button type="button" data-min="25">25 min</button><button type="button" data-min="60">60 min</button></div>
+    <label class="field"><span>Custom minutes</span><input type="number" id="timerMin" value="10" min="1" max="600"></label>
+    <div class="pills"><button type="button" class="btn btn-primary" id="timerStart">Start</button><button type="button" class="btn btn-outline" id="timerReset">Reset</button></div>
+  </div>
+</div>
+<div class="table-wrap reveal"><h3>Ingredient swaps</h3><table><thead><tr><th>If you’re out of</th><th>Use</th><th>Notes</th></tr></thead><tbody><tr><td>1 cup buttermilk</td><td>1 tbsp lemon juice + milk to 1 cup</td><td>Stand 5 minutes</td></tr><tr><td>1 tsp baking powder</td><td>¼ tsp baking soda + ½ tsp cream of tartar</td><td>Use straight away</td></tr><tr><td>1 cup cake flour</td><td>¾ cup plain flour + 2 tbsp cornstarch</td><td>Sift well</td></tr><tr><td>1 cup brown sugar</td><td>1 cup white sugar + 1 tbsp molasses</td><td>Rub together</td></tr><tr><td>1 tbsp fresh herbs</td><td>1 tsp dried herbs</td><td>Add earlier in cooking</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="help" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal"><h2>Fixes &amp; food safety</h2><p class="section-lead">What went wrong, what to do next time, and the temperatures that matter.</p></div>
+        <div class="help-grid"><div><details class="faq reveal"><summary>My focaccia is dense</summary><p>The dough was probably under-proofed, or the yeast was old. Proof until visibly bubbly and jiggly, and test yeast in warm water if unsure.</p></details><details class="faq reveal"><summary>My cookies spread flat</summary><p>The butter was too warm or the flour was short. Chill the scooped dough for 30 minutes and weigh the flour.</p></details><details class="faq reveal"><summary>My choux puffs collapsed</summary><p>They came out too early. Bake until deep golden and firm, pierce each one, and dry them in the switched-off oven.</p></details><details class="faq reveal"><summary>My tomato sauce tastes sharp</summary><p>Simmer longer, then add a pinch of salt. A small knob of butter rounds off the acidity.</p></details><details class="faq reveal"><summary>My pasta sauce is watery or won’t cling</summary><p>Finish the pasta in the pan with starchy water and toss hard. Add cheese off the heat.</p></details><details class="faq reveal"><summary>Food sticks to my cast iron</summary><p>Heat the pan fully before adding oil, and wait for food to release on its own before turning it.</p></details><details class="faq reveal"><summary>My bread crust is pale</summary><p>Check the oven with a thermometer, preheat longer, and bake on a lower shelf.</p></details><details class="faq reveal"><summary>My whipped cream turned grainy</summary><p>It was over-whipped. Fold in a few spoonfuls of cold cream until smooth again.</p></details></div><div class="table-wrap reveal"><h3>Safe internal temperatures</h3><table><thead><tr><th>Food</th><th>Minimum</th></tr></thead><tbody><tr><td>Whole cuts of beef, pork, veal, lamb</td><td>63°C / 145°F, then rest 3 min</td></tr><tr><td>Fish</td><td>63°C / 145°F</td></tr><tr><td>Ground beef, pork, veal, lamb</td><td>71°C / 160°F</td></tr><tr><td>Egg dishes</td><td>71°C / 160°F</td></tr><tr><td>All poultry, including ground</td><td>74°C / 165°F</td></tr><tr><td>Reheated leftovers</td><td>74°C / 165°F</td></tr></tbody></table><p class="note">Refrigerate perishable food within 2 hours, or within 1 hour if the room is above 32°C / 90°F. Guidance from USDA FSIS; check your local food agency too.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>EMBER ST.</strong> — Cookery &amp; Baking Craft</p>
+      <a href="#opening">Back to top ↑</a>
+    </div>
+    <div class="container credits"><p>Photos from Wikimedia Commons. Each link gives the photographer and licence.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Spaghetti_al_Pomodoro.JPG" target="_blank" rel="noopener">Spaghetti al pomodoro</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Rosemary_Focaccia.jpg" target="_blank" rel="noopener">Rosemary focaccia</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg" target="_blank" rel="noopener">Chocolate cookies</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg" target="_blank" rel="noopener">Shakshuka</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Japanese_Milk_Bread.jpg" target="_blank" rel="noopener">Japanese milk bread</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Choux_%C3%A0_la_cr%C3%A8me_%2819387655069%29.jpg" target="_blank" rel="noopener">Choux à la crème</a></li></ul></div>
+  </footer>
+
+  <dialog class="recipe-dialog" id="recipeModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div><p class="modal-cat" id="modalCategory"></p><h3 id="modalTitle">Recipe</h3></div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close recipe">✕</button>
+      </div>
+      <div class="modal-controls">
+        <div class="seg" role="group" aria-label="Measurement units"><button type="button" class="unit-btn active" data-unit="metric" aria-pressed="true">Metric</button><button type="button" class="unit-btn" data-unit="us" aria-pressed="false">US cups</button></div>
+        <div class="seg" role="group" aria-label="Batch size"><button type="button" class="scale-btn" data-scale="0.5" aria-pressed="false">½×</button><button type="button" class="scale-btn active" data-scale="1" aria-pressed="true">1×</button><button type="button" class="scale-btn" data-scale="2" aria-pressed="false">2×</button><button type="button" class="scale-btn" data-scale="3" aria-pressed="false">3×</button></div>
+      </div>
+      <p class="modal-note" id="modalNote"></p>
+      <div class="modal-content">
+        <div><h4>Ingredients</h4><ul id="modalIngredients" class="ingredient-list"></ul></div>
+        <div><h4>Method</h4><ol id="modalSteps" class="step-list"></ol></div>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" class="timer-chip" id="timerChip" hidden aria-label="Go to kitchen timer"></button>
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <script src="script.js" defer></script>
+</body>
+</html>
